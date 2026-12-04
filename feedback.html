@@ -3,131 +3,73 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Форма обратной связи для учебного сайта «Я — студент ВШЭ».">
-  <title>Обратная связь · Я — студент ВШЭ</title>
+  <title>Обратная связь</title>
   <link rel="stylesheet" href="style.css">
-  <script src="feedback.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#content">К основному содержанию</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="site-name" href="index.html">Студенческий дневник</a>
-      <nav aria-label="Основная навигация">
-        <ul>
-          <li><a href="index.html">Главная</a></li>
-          <li><a href="feedback.html" aria-current="page">Обратная связь</a></li>
-        </ul>
-      </nav>
-    </div>
+  <header>
+    <h1>Обратная связь</h1>
+    <nav aria-label="Основная навигация">
+      <a href="index.html">Главная</a> |
+      <a href="feedback.html" aria-current="page">Обратная связь</a>
+    </nav>
   </header>
+  <hr>
 
-  <main class="wrap feedback" id="content">
-    <article>
-      <header>
-        <h1>Обратная связь</h1>
-        <p class="lead">Расскажите, что было полезно и о чём ещё стоит написать. Форма проверяет поля и показывает предпросмотр сообщения в браузере.</p>
-      </header>
+  <main>
+    <section>
+      <h2>Оставьте отзыв</h2>
+      <p>Это учебная форма. Можно ввести тестовые данные и проверить заполнение полей.</p>
 
-      <form id="feedback-form" method="post" action="feedback.html">
+      <form method="post"
+        onsubmit="event.preventDefault(); document.getElementById('status').textContent = 'Форма заполнена.';"
+        onreset="document.getElementById('status').textContent = '';">
         <fieldset>
-          <legend>О вас</legend>
-          <div class="form-grid">
-            <div class="field">
-              <label for="name">Имя <span>(обязательно)</span></label>
-              <input id="name" name="name" type="text" autocomplete="given-name" maxlength="60" required>
-            </div>
-            <div class="field">
-              <label for="email">Электронная почта</label>
-              <input id="email" name="email" type="email" autocomplete="email">
-            </div>
-          </div>
+          <legend>Данные для отзыва</legend>
+          <p>
+            <label for="name">Имя</label><br>
+            <input id="name" name="name" type="text" required>
+          </p>
+          <p>
+            <label for="email">Почта</label><br>
+            <input id="email" name="email" type="email" required>
+          </p>
+          <p>
+            <label for="topic">Тема</label><br>
+            <select id="topic" name="topic" required>
+              <option value="">Выберите тему</option>
+              <optgroup label="О сайте">
+                <option value="home">Главная страница</option>
+                <option value="form">Форма обратной связи</option>
+              </optgroup>
+              <optgroup label="Об учёбе">
+                <option value="study">Веб-программирование</option>
+              </optgroup>
+            </select>
+          </p>
         </fieldset>
 
         <fieldset>
-          <legend>Отзыв о сайте</legend>
-          <div class="form-grid">
-            <div class="field">
-              <label for="subject">Тема обращения <span>(обязательно)</span></label>
-              <select id="subject" name="subject" required>
-                <option value="">Выберите тему</option>
-                <optgroup label="О сайте">
-                  <option value="content">Содержание страниц</option>
-                  <option value="navigation">Навигация и доступность</option>
-                </optgroup>
-                <optgroup label="О студенческой жизни">
-                  <option value="study">Учёба в ВШЭ</option>
-                  <option value="other">Другая тема</option>
-                </optgroup>
-              </select>
-            </div>
-            <div class="field">
-              <label for="section">Раздел главной страницы</label>
-              <input id="section" name="section" type="text" list="sections">
-              <datalist id="sections">
-                <option value="Моя учебная неделя"></option>
-                <option value="Что я практикую"></option>
-                <option value="Видеозаметка"></option>
-              </datalist>
-            </div>
-          </div>
-          <fieldset class="choice-group">
-            <legend>Вы уже учитесь в ВШЭ?</legend>
-            <div class="choices">
-              <label><input type="radio" name="reader" value="student"> Да</label>
-              <label><input type="radio" name="reader" value="applicant"> Думаю о поступлении</label>
-              <label><input type="radio" name="reader" value="visitor"> Зашёл из любопытства</label>
-            </div>
-          </fieldset>
-          <fieldset class="choice-group">
-            <legend>О чём хотите почитать подробнее?</legend>
-            <div class="choices">
-              <label><input type="checkbox" name="interests" value="campus"> Кампус</label>
-              <label><input type="checkbox" name="interests" value="classes"> Занятия</label>
-              <label><input type="checkbox" name="interests" value="projects"> Учебные проекты</label>
-            </div>
-          </fieldset>
-          <div class="field rating">
-            <label for="rating">Полезность страницы</label>
-            <div>
-              <input id="rating" type="range" name="rating" min="1" max="5" value="3">
-              <output id="rating-value" for="rating">3 из 5</output>
-            </div>
-          </div>
-          <div class="field">
-            <label for="message">Сообщение <span>(обязательно)</span></label>
-            <textarea id="message" name="message" rows="5" maxlength="1000" required></textarea>
-          </div>
+          <legend>Нашли нужную информацию?</legend>
+          <label><input type="radio" name="found" value="yes"> Да</label>
+          <label><input type="radio" name="found" value="no"> Нет</label>
         </fieldset>
 
-        <div class="form-actions">
-          <button class="button" id="preview-button" type="submit" disabled>Предпросмотр отзыва</button>
-          <input class="button secondary" type="reset" value="Очистить">
-        </div>
-        <noscript><p>Для предпросмотра формы включите JavaScript в браузере.</p></noscript>
+        <p>
+          <label for="message">Сообщение</label><br>
+          <textarea id="message" name="message" rows="4" cols="35" required></textarea>
+        </p>
+        <p><label><input type="checkbox" name="reply"> Можно ответить на указанный адрес</label></p>
+        <button type="submit">Проверить форму</button>
+        <button type="reset">Очистить</button>
+        <p id="status" role="status"></p>
       </form>
-
-      <dialog id="feedback-preview" aria-labelledby="preview-title">
-        <h2 id="preview-title">Предпросмотр отзыва</h2>
-        <dl class="terms">
-          <dt>Имя</dt><dd id="preview-name"></dd>
-          <dt>Тема</dt><dd id="preview-subject"></dd>
-          <dt>Полезность</dt><dd id="preview-rating"></dd>
-        </dl>
-        <h3>Сообщение</h3>
-        <p id="preview-message"></p>
-        <form method="dialog">
-          <button class="button" type="submit">Вернуться к форме</button>
-        </form>
-      </dialog>
-    </article>
+    </section>
   </main>
+  <hr>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p><small>Учебный сайт по веб-программированию</small></p>
-      <a href="index.html">На главную</a>
-    </div>
+  <footer>
+    <p><small>Домашнее задание № 1 по веб-программированию</small></p>
   </footer>
 </body>
 </html>
