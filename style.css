@@ -1,14 +1,86 @@
 body {
   max-width: 760px;
-  margin: 24px auto;
-  padding: 0 16px;
+  margin: 32px auto;
+  padding: 0 20px;
   font-family: Arial, sans-serif;
-  line-height: 1.5;
+  line-height: 1.6;
+  color: #243342;
+  background: #fafbfd;
 }
 
-figure { margin-left: 0; }
-img { max-width: 100%; height: auto; }
-table { border-collapse: collapse; }
-th, td { border: 1px solid #aaa; padding: 4px 8px; text-align: left; }
-fieldset { margin-bottom: 12px; }
-input, select, textarea, button { font: inherit; max-width: 100%; }
+h1, h2 {
+  color: #254667;
+  line-height: 1.2;
+}
+
+a {
+  color: #245681;
+  text-underline-offset: 3px;
+}
+
+nav [aria-current="page"] {
+  font-weight: bold;
+}
+
+hr {
+  margin: 20px 0;
+  border: 0;
+  border-top: 1px solid #ccd8e4;
+}
+
+figure {
+  margin: 20px 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+figcaption, footer {
+  color: #506172;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+caption {
+  margin-bottom: 5px;
+  text-align: left;
+}
+
+th, td {
+  border: 1px solid #ccd8e4;
+  padding: 5px 10px;
+  text-align: left;
+}
+
+thead {
+  background: #eaf0f6;
+}
+
+fieldset {
+  margin-bottom: 12px;
+  border: 1px solid #ccd8e4;
+  background: white;
+}
+
+input, select, textarea, button {
+  box-sizing: border-box;
+  max-width: 100%;
+  font: inherit;
+}
+
+input[type="text"], input[type="email"], select, textarea, button {
+  padding: 5px 8px;
+}
+
+button[type="submit"] {
+  border: 1px solid #254667;
+  border-radius: 4px;
+  color: white;
+  background: #254667;
+  cursor: pointer;
+}
