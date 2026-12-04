@@ -3,122 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Как устроена моя учебная неделя в ВШЭ: занятия, самостоятельная работа и веб-проекты.">
   <title>Я — студент ВШЭ</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#content">К основному содержанию</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="site-name" href="index.html">Студенческий дневник</a>
-      <nav aria-label="Основная навигация">
-        <ul>
-          <li><a href="index.html" aria-current="page">Главная</a></li>
-          <li><a href="feedback.html">Обратная связь</a></li>
-        </ul>
-      </nav>
-    </div>
+  <header>
+    <h1>Я — студент ВШЭ</h1>
+    <nav aria-label="Основная навигация">
+      <a href="index.html" aria-current="page">Главная</a> |
+      <a href="feedback.html">Обратная связь</a>
+    </nav>
   </header>
+  <hr>
 
-  <main class="wrap" id="content">
+  <main>
     <article>
-      <div class="hero">
-        <header>
-          <h1>Я — студент <abbr title="Высшая школа экономики">ВШЭ</abbr></h1>
-          <p class="lead">В течение недели я успеваю побыть слушателем, участником дискуссии и разработчиком. На веб-программировании эти роли сходятся в одной задаче: собрать страницу, проверить её и объяснить свои решения.</p>
-          <a class="button" href="#week">Моя учебная неделя</a>
-        </header>
-        <figure class="campus">
-          <picture>
-            <source media="(max-width: 600px)" srcset="campus-small.jpg" type="image/jpeg">
-            <img src="campus.jpg" width="1000" height="667" alt="Жёлтый корпус ВШЭ за деревьями Покровского бульвара">
-          </picture>
-          <figcaption>Корпус ВШЭ на Покровском бульваре, Москва.<br>
+      <section>
+        <h2>Об учёбе</h2>
+        <p>Я учусь в ВШЭ. Сейчас на курсе <em>«Веб-программирование»</em> мы разбираем,
+          как устроены сайты. В этом задании я делаю <strong>две страницы</strong>
+          и связываю их обычными ссылками.</p>
+
+        <figure>
+          <img src="campus.jpg" width="480" height="320" alt="Корпус ВШЭ за деревьями Покровского бульвара">
+          <figcaption>Корпус ВШЭ на Покровском бульваре.
             Фото <a href="https://commons.wikimedia.org/wiki/File:Комплекс_зданий_НИУ_ВШЭ_на_Покровском_бульваре.jpg">ANTON B</a>,
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Мобильная копия уменьшена.
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
           </figcaption>
         </figure>
-      </div>
-
-      <section class="content-section" id="week" aria-labelledby="week-title">
-        <h2 id="week-title">Моя учебная неделя</h2>
-        <p>На лекции я знакомлюсь с темой, на семинаре разбираю примеры, а дома проверяю, могу ли применить материал самостоятельно. Один из таких циклов выглядит так.</p>
-        <div class="week-grid">
-          <div class="table-wrap">
-            <table>
-              <caption>Пример плана на неделю</caption>
-              <colgroup><col class="day-column"><col><col></colgroup>
-              <thead>
-                <tr><th scope="col">День</th><th scope="col">Задача</th><th scope="col">Время</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Понедельник</th><td>Разобрать структуру HTML-страницы</td><td><data value="45">45 минут</data></td></tr>
-                <tr><th scope="row">Среда</th><td>Собрать форму и подписи к полям</td><td><data value="60">60 минут</data></td></tr>
-                <tr><th scope="row">Пятница</th><td>Проверить страницы в браузере</td><td><data value="45">45 минут</data></td></tr>
-              </tbody>
-              <tfoot>
-                <tr><th scope="row" colspan="2">Самостоятельная работа</th><td><data value="150">2 ч 30 мин</data></td></tr>
-              </tfoot>
-            </table>
-          </div>
-          <aside class="note" aria-labelledby="check-title">
-            <h3 id="check-title">Перед публикацией</h3>
-            <ol>
-              <li>Проверяю переходы между страницами.</li>
-              <li>Смотрю, как выглядят текст и фото на узком экране.</li>
-              <li>Заполняю форму с клавиатуры.</li>
-            </ol>
-            <p>На последнюю проверку удобно оставить время после <time datetime="18:00">18:00</time>.</p>
-          </aside>
-        </div>
       </section>
 
-      <hr>
+      <section>
+        <h2>Что я делаю на курсе</h2>
+        <ul>
+          <li>Смотрю примеры, которые показывает преподаватель.</li>
+          <li>Пишу разметку и проверяю страницу в браузере.</li>
+          <li>Пробую разные поля ввода в HTML-формах.</li>
+        </ul>
 
-      <section class="content-section study-grid" aria-labelledby="study-title">
-        <div>
-          <h2 id="study-title">Что я практикую</h2>
-          <p>Работу над страницей я начинаю со <strong>структуры</strong>. Например, тег <code>&lt;main&gt;</code> выделяет главный материал, а <code>&lt;nav&gt;</code> — ссылки для перехода по сайту.</p>
-          <dl class="terms">
-            <dt>Семантика</dt>
-            <dd>Тег показывает, какую роль играет содержимое страницы.</dd>
-            <dt>Доступность</dt>
-            <dd>У фотографии есть текстовое описание, а у каждого поля формы — подпись.</dd>
-          </dl>
-          <p class="note-inline"><span>Мой ориентир:</span> <mark>по заголовкам можно понять, о чём страница</mark>, ещё до чтения текста.</p>
-        </div>
-        <div class="media">
-          <figure>
-            <video controls playsinline preload="none" poster="campus-video.jpg" width="800" height="450" aria-label="Видеозаметка об учёбе в ВШЭ">
-              <source src="campus.mp4" type="video/mp4">
-              <track kind="captions" src="campus-ru.vtt" srclang="ru" label="Русские субтитры" default>
-              <a href="campus.mp4">Скачать видеозаметку</a>
-            </video>
-            <figcaption>Видеозаметка. Фото корпуса на улице Академика Петровского:
-              <a href="https://commons.wikimedia.org/wiki/File:Moscow,_Akademika_Petrovskogo_Street,_HSE_buildings_May_2025_03.jpg">Retired electrician</a>,
-              <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.
-            </figcaption>
-          </figure>
-          <details>
-            <summary>Аудиоверсия и текст</summary>
-            <audio controls preload="none" aria-label="Аудиоверсия видеозаметки">
-              <source src="campus.mp3" type="audio/mpeg">
-              <a href="campus.mp3">Скачать аудиозаметку</a>
-            </audio>
-            <p>На занятиях по веб-программированию я начинаю с вопроса: что читатель должен найти на странице? От ответа зависит, какие будут заголовки, ссылки и поля формы.</p>
-            <p>Перед публикацией я открываю сайт в браузере и прохожу по нему как посетитель. Так проще заметить, где подпись непонятна или переход теряется.</p>
-          </details>
-        </div>
+        <table>
+          <caption>Пример учебной недели</caption>
+          <thead>
+            <tr><th scope="col">День</th><th scope="col">Задача</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Понедельник</th><td>Посмотреть лекцию по HTML</td></tr>
+            <tr><th scope="row">Среда</th><td>Сделать форму обратной связи</td></tr>
+            <tr><th scope="row">Пятница</th><td>Проверить ссылки и опубликовать сайт</td></tr>
+          </tbody>
+        </table>
       </section>
     </article>
-  </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p><small>Учебный сайт по веб-программированию</small></p>
-      <a href="feedback.html">Оставить отзыв</a>
-    </div>
+    <aside>
+      <h2>Небольшая заметка</h2>
+      <details>
+        <summary>Зачем нужны подписи к полям?</summary>
+        <p>Тег <code>&lt;label&gt;</code> связывает подпись с полем. Например, можно нажать
+          на слово <mark>«Имя»</mark>, чтобы поставить курсор в поле.</p>
+      </details>
+    </aside>
+  </main>
+  <hr>
+
+  <footer>
+    <p><small>Домашнее задание № 1 по веб-программированию</small></p>
   </footer>
 </body>
 </html>
